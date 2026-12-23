@@ -1,0 +1,339 @@
+/*
+ * Odette pages on taisenindustries.com. Colors, type and shape follow the Odette design system
+ * (v3, classic accent): bone paper and black ink in light, cream on deep green in dark, square
+ * corners everywhere. The fonts are served from this folder, so the page makes no outside request.
+ */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/montserrat-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Montserrat";
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/montserrat-500.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #ECE8E0;
+  --border: #CFC9BE;
+  --border-strong: #0A0A0A;
+  --frame: #FFFFFF;
+  --text: #0A0A0A;
+  --text-muted: #5E5A54;
+  --accent: #0A0A0A;
+  --on-accent: #FFFFFF;
+  --accent-soft: #DEDBD3;
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-body: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: 20px;
+  --card-pad: 16px;
+  --body: 15px/24px var(--font-body);
+  --small: 13px/20px var(--font-body);
+  --h1: 500 36px/40px var(--font-display);
+  --h2: 500 24px/28px var(--font-display);
+  --h3: 500 19px/24px var(--font-display);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #232620;
+    --border: #3A3E34;
+    --border-strong: #ECE1D5;
+    --frame: #33372E;
+    --text: #ECE1D5;
+    --text-muted: #B2B49C;
+    --accent: #ECE1D5;
+    --on-accent: #232620;
+    --accent-soft: #33352E;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --card-pad: 24px;
+    --body: 16px/26px var(--font-body);
+    --small: 14px/22px var(--font-body);
+    --h1: 500 46px/50px var(--font-display);
+    --h2: 500 28px/32px var(--font-display);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-synthesis: none;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+main {
+  flex: 1;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(1120px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: 12px;
+  z-index: 1;
+  padding: 12px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+}
+.skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+h1,
+h2,
+.wordmark {
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+h1 {
+  font: var(--h1);
+}
+h2 {
+  font: var(--h2);
+}
+.eyebrow {
+  font: 11px/16px var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  min-height: 72px;
+}
+.wordmark {
+  font: 500 24px/1.1 var(--font-display);
+  letter-spacing: 0.22em;
+}
+
+.page {
+  display: grid;
+  gap: 40px;
+  align-items: start;
+  padding-top: 40px;
+}
+.page h1 {
+  margin-top: 12px;
+}
+.intro {
+  max-width: 56ch;
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+.intro a {
+  color: var(--text);
+}
+@media (min-width: 768px) {
+  .page {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    padding-top: 56px;
+  }
+}
+
+.card {
+  border: 3px solid var(--frame);
+  padding: var(--card-pad);
+}
+.faqs {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 1px solid var(--text);
+  border-bottom: 1px solid var(--text);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 160ms ease-out;
+}
+details[open] > summary::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+summary h2 {
+  font: var(--h3);
+}
+.answer {
+  max-width: 62ch;
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+.answer p + p,
+.answer ul + p {
+  margin-top: 12px;
+}
+.answer strong {
+  font-weight: 500;
+  color: var(--text);
+}
+.answer .eyebrow {
+  margin-top: 20px;
+  color: var(--text);
+}
+/* A ledger: hairlines between rows under a 1 px ink rule. */
+.ledger {
+  margin-top: 8px;
+  border-top: 1px solid var(--border-strong);
+  list-style: none;
+}
+.ledger li {
+  padding-block: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.ledger li:last-child {
+  border-bottom: 0;
+}
+
+.contact h2 {
+  margin-top: 8px;
+}
+.contact h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-strong);
+}
+.contact p:not(.eyebrow) {
+  margin-top: 12px;
+  color: var(--text-muted);
+}
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 10px 12px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 500 14px/20px var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-color 160ms ease-out;
+}
+.button:hover {
+  background: color-mix(in srgb, var(--accent) 84%, var(--bg));
+}
+@media (min-width: 768px) {
+  .contact {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.site-footer {
+  margin-top: 96px;
+  border-top: 1px solid var(--border-strong);
+  font: var(--small);
+  color: var(--text-muted);
+}
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding-block: 16px 32px;
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}
